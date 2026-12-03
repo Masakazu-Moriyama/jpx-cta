@@ -1,0 +1,62 @@
+name: JPX CTA data
+
+on:
+  schedule:
+    # 時刻はUTC。平日 JST 16:10 / 16:40 / 17:10 / 17:40（第1報）
+    - cron: "10,40 7-8 * * 1-5"
+    # 平日 JST 20:20 / 21:00（第2報。建玉が出ていれば自動で第2報になる）
+    - cron: "20 11 * * 1-5"
+    - cron: "0 12 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "対象日 YYYYMMDD（空欄なら今日）"
+        required: false
+        default: ""
+      stage:
+        description: "auto / r1 / r2"
+        required: false
+        default: "auto"
+      force:
+        description: "作成済みでも作り直す"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jpx-cta
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch JPX data and build charts
+        env:
+          IN_DATE: ${{ github.event.inputs.date }}
+          IN_STAGE: ${{ github.event.inputs.stage || 'auto' }}
+          IN_FORCE: ${{ github.event.inputs.force }}
+        run: |
+          ARGS="--stage $IN_STAGE"
+          [ -n "$IN_DATE" ] && ARGS="$ARGS --date $IN_DATE"
+          [ "$IN_FORCE" = "true" ] && ARGS="$ARGS --force"
+          python scripts/run.py $ARGS
+      - name: Commit results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet && { echo "変更なし"; exit 0; }
+          git commit -m "data: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase
+          git push
