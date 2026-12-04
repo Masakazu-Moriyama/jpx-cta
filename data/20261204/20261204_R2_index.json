@@ -1,0 +1,15 @@
+{
+  "date": "20261204",
+  "stage": "R2",
+  "updatedAt": "2026-12-04T22:01:08+09:00",
+  "summary": "20261204_R2_summary.json",
+  "images": [
+    "20261204_R2_1_term_structure.png",
+    "20261204_R2_2_smile_skew.png",
+    "20261204_R2_3_gex.png",
+    "20261204_R2_4_oi_mirror.png",
+    "20261204_R2_5_oi_mirror_zoom.png",
+    "20261204_R2_6_max_pain.png",
+    "20261204_R2_7_net_position.png"
+  ]
+}
