@@ -1,15 +1,15 @@
 {
-  "date": "20261207",
-  "stage": "R2",
-  "updatedAt": "2026-12-07T20:31:04+09:00",
-  "summary": "20261207_R2_summary.json",
+  "date": "20261208",
+  "stage": "R1",
+  "updatedAt": "2026-12-08T17:40:55+09:00",
+  "summary": "20261208_R1_summary.json",
   "images": [
-    "20261207_R2_1_term_structure.png",
-    "20261207_R2_2_smile_skew.png",
-    "20261207_R2_3_gex.png",
-    "20261207_R2_4_oi_mirror.png",
-    "20261207_R2_5_oi_mirror_zoom.png",
-    "20261207_R2_6_max_pain.png",
-    "20261207_R2_7_net_position.png"
+    "20261208_R1_1_term_structure.png",
+    "20261208_R1_2_smile_skew.png",
+    "20261208_R1_3_gex.png",
+    "20261208_R1_4_oi_mirror.png",
+    "20261208_R1_5_oi_mirror_zoom.png",
+    "20261208_R1_6_max_pain.png",
+    "20261208_R1_7_net_position.png"
   ]
 }
